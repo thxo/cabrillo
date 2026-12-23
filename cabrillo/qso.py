@@ -109,7 +109,7 @@ class QSO:
         self.valid = valid
 
     def match_against(self, other, max_time_delta=30, check_exch=True,
-                      check_band=True):
+                      check_band=True, check_mode=True):
         """Verify if another QSO is the counterpart of this QSO from the other
         station.
 
@@ -147,7 +147,7 @@ class QSO:
             return False
 
         # Check mode
-        if self.mo != other.mo:
+        if check_mode and self.mo != other.mo:
             return False
 
         # Check time
